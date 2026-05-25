@@ -20,42 +20,42 @@ public class ApiAssert {
 
 	private static final ObjectMapper mapper = new ObjectMapper();
 
-    /**
-     * Asserts that two JSON strings are equal. Works flawlessly with both 
-     * JSON arrays and objects.
-     * * @param actualJson   the actual JSON response
-     * @param expectedJson the expected JSON response
-     * @throws APIException if JSON parsing fails or assertion fails
-     */
-    public static void assertJsonEquals(String actualJson, String expectedJson) {
-        if (actualJson == null || actualJson.trim().isEmpty()) {
-            throw new APIException("Actual JSON cannot be null or empty");
-        }
-        if (expectedJson == null || expectedJson.trim().isEmpty()) {
-            throw new APIException("Expected JSON cannot be null or empty");
-        }
+	/**
+	 * Asserts that two JSON strings are equal. Works flawlessly with both JSON
+	 * arrays and objects. * @param actualJson the actual JSON response
+	 * 
+	 * @param expectedJson the expected JSON response
+	 * @throws APIException if JSON parsing fails or assertion fails
+	 */
+	public static void assertJsonEquals(String actualJson, String expectedJson) {
+		if (actualJson == null || actualJson.trim().isEmpty()) {
+			throw new APIException("Actual JSON cannot be null or empty");
+		}
+		if (expectedJson == null || expectedJson.trim().isEmpty()) {
+			throw new APIException("Expected JSON cannot be null or empty");
+		}
 
-        try {
-            // Read as generic JsonNode instead of forcing a List
-            JsonNode actualNode = mapper.readTree(actualJson);
-            JsonNode expectedNode = mapper.readTree(expectedJson);
+		try {
+			// Read as generic JsonNode instead of forcing a List
+			JsonNode actualNode = mapper.readTree(actualJson);
+			JsonNode expectedNode = mapper.readTree(expectedJson);
 
-            // Jackson's JsonNode.equals() performs a deep, order-independent 
-            // comparison for objects (though array order still matters).
-            if (!actualNode.equals(expectedNode)) {
-                throw new AssertionError(String.format(
-                    "JSON body mismatch.%nExpected: %s%nActual: %s", expectedNode, actualNode));
-            }
+			// Jackson's JsonNode.equals() performs a deep, order-independent
+			// comparison for objects (though array order still matters).
+			if (!actualNode.equals(expectedNode)) {
+				throw new AssertionError(
+						String.format("JSON body mismatch.%nExpected: %s%nActual: %s", expectedNode, actualNode));
+			}
 
-        } catch (AssertionError e) {
-            throw e;
-        } catch (Exception e) {
-        	System.err.println("!!! JACKSON CRASHED !!!");
-            System.err.println("String that failed to parse was literal text: " + actualJson);
-            
-            throw new APIException("Error during JSON assertion: " + e.getMessage(), e);
-        }
-    }
+		} catch (AssertionError e) {
+			throw e;
+		} catch (Exception e) {
+			System.err.println("!!! JACKSON CRASHED !!!");
+			System.err.println("String that failed to parse was literal text: " + actualJson);
+
+			throw new APIException("Error during JSON assertion: " + e.getMessage(), e);
+		}
+	}
 
 	/**
 	 * Asserts that actual JSON contains expected field with specific value.
@@ -136,7 +136,6 @@ public class ApiAssert {
 		if (fieldName == null || fieldName.trim().isEmpty()) {
 			throw new APIException("Field name cannot be null or empty");
 		}
-
 		try {
 			JsonNode jsonNode = mapper.readTree(actualJson);
 			JsonNode arrayNode = getNestedField(jsonNode, fieldName);
@@ -145,10 +144,13 @@ public class ApiAssert {
 				throw new AssertionError("Field '" + fieldName + "' is not an array or doesn't exist");
 			}
 
-			List<?> arrayList = mapper.treeToValue(arrayNode, List.class);
+			// Fix: Use TypeReference to safely extract strings
+			List<String> arrayList = mapper.convertValue(arrayNode,
+					new com.fasterxml.jackson.core.type.TypeReference<List<String>>() {
+					});
+
 			assertThat("Array '" + fieldName + "' should contain value: " + value, arrayList,
 					hasItem(containsString(value.toString())));
-
 		} catch (AssertionError e) {
 			throw e;
 		} catch (Exception e) {
