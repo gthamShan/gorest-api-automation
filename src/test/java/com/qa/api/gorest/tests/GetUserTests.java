@@ -38,5 +38,23 @@ public class GetUserTests extends BaseTest {
 		ApiAssert.assertJsonEquals(response.getBody().asString(), expectedJson);
 	}
 
+	@Test
+	public void getAllUsersWithQueryParamsTest() {
+		Map<String, String> queryMap = new HashMap<String, String>();
+		queryMap.put("name", "naveen");
+		queryMap.put("status", "active");
+		
+		String expectedJson = """
+				[
+					{"id":8332781,"name":"Naveen Desai","email":"desai_naveen@bogisich.test","gender":"male","status":"active"},
+					{"id":8331879,"name":"Naveen Menon","email":"naveen_menon@von.test","gender":"female","status":"active"}
+				]
+				""";
+		Response response = restClient.get(BASE_URL_GOREST, GOREST_USERS_ENDPOINT, queryMap, null, AuthType.NO_AUTH,
+				ContentType.JSON);
+		Assert.assertEquals(response.statusCode(), 200);
+		Assert.assertTrue(response.statusLine().contains("OK"));
+		ApiAssert.assertJsonEquals(response.getBody().asString(), expectedJson);
+	}
 
 }
