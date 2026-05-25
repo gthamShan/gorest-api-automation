@@ -23,16 +23,16 @@ public class GetUserTests extends BaseTest {
 		Assert.assertEquals(response.statusCode(), APIConstants.HTTP_OK);
 		String expectedJson = """
 				[
-				    {"id":8475764,"name":"Gobinda Dubashi","email":"gobinda_dubashi@kemmer-anderson.example","gender":"female","status":"active"},
-				    {"id":8475763,"name":"Charuvrat Pandey DDS","email":"dds_pandey_charuvrat@braun-fritsch.test","gender":"male","status":"inactive"},
-				    {"id":8475762,"name":"Suma Acharya","email":"suma_acharya@abbott-stanton.test","gender":"female","status":"inactive"},
-				    {"id":8475761,"name":"Aatreya Kocchar","email":"kocchar_aatreya@oreilly.test","gender":"male","status":"inactive"},
-				    {"id":8475760,"name":"Kalinda Abbott","email":"abbott_kalinda@auer.example","gender":"female","status":"inactive"},
-				    {"id":8475759,"name":"Gandharva Asan","email":"asan_gandharva@leffler.test","gender":"male","status":"inactive"},
-				    {"id":8475758,"name":"Lal Bandopadhyay I","email":"lal_bandopadhyay_i@kirlin.example","gender":"male","status":"inactive"},
-				    {"id":8475757,"name":"Bhupati Khan JD","email":"jd_bhupati_khan@hagenes-vandervort.example","gender":"female","status":"active"},
-				    {"id":8475756,"name":"Param Ahluwalia","email":"param_ahluwalia@predovic.test","gender":"male","status":"inactive"},
-				    {"id":8475755,"name":"Chandramauli Butt","email":"chandramauli_butt@swift.test","gender":"female","status":"inactive"}
+					{"id":8477478,"name":"Msgr. Subhashini Panicker","email":"panicker_subhashini_msgr@williamson-hagenes.test","gender":"male","status":"inactive"},
+					{"id":8477477,"name":"Amrita Gupta","email":"gupta_amrita@hagenes.test","gender":"male","status":"inactive"},
+					{"id":8477475,"name":"Saroja Asan","email":"asan_saroja@quigley-howell.test","gender":"female","status":"active"},
+					{"id":8477474,"name":"Vaishno Kaul","email":"kaul_vaishno@mayer.test","gender":"female","status":"inactive"},
+					{"id":8477473,"name":"Shrishti Khatri","email":"khatri_shrishti@considine.example","gender":"female","status":"active"},
+					{"id":8477471,"name":"Rev. Chandra Talwar","email":"talwar_chandra_rev@rath.example","gender":"female","status":"active"},
+					{"id":8477470,"name":"Mrs. Garud Marar","email":"garud_marar_mrs@gerhold-kassulke.example","gender":"male","status":"inactive"},
+					{"id":8477469,"name":"Goswamee Agarwal","email":"goswamee_agarwal@lockman.test","gender":"female","status":"inactive"},
+					{"id":8477468,"name":"Dwaipayana Embranthiri","email":"embranthiri_dwaipayana@runte.test","gender":"female","status":"inactive"},
+					{"id":8477467,"name":"Abhaya Shah","email":"shah_abhaya@powlowski.test","gender":"male","status":"active"}
 				]
 				""";
 		ApiAssert.assertJsonEquals(response.getBody().asString(), expectedJson);
